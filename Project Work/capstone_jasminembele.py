@@ -18,7 +18,11 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
 
-df = pd.read_csv("data/capstone_retail.csv")   # your dataset's file name
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_DIR = SCRIPT_DIR / "data"
+CHARTS_DIR = SCRIPT_DIR / "charts"
+
+df = pd.read_csv(DATA_DIR / "capstone_retail.csv")   # your dataset's file name
 print(df.shape)
 print(df.head())
 df.info()
@@ -101,28 +105,28 @@ plt.title('Top 5 Region-Category Combinations by Revenue')
 plt.xlabel("Revenue ($)")
 plt.ylabel('Region - Product Category')
 plt.tight_layout()
-plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
+plt.savefig(CHARTS_DIR / "q1_revenue_by_region.png", dpi=150)
 plt.show()
 
 
 # [Write a one-sentence finding in a comment]
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
-# What product category should see more investment based on the data already given? 
+# What region should see more investment based on the data already given? 
 
-by_category = (df.groupby("product_category").agg(net_revenue=("revenue", "sum"), returns=("is_return", "mean")).reset_index().sort_values("net_revenue", ascending=False))
-by_category["returns"] = by_category["returns"] * 100
-by_category["share"] = by_category["net_revenue"] / by_category["net_revenue"].sum() * 100
-print("Revenue by product category:")
-print(by_category)
+by_region = (df.groupby("region").agg(net_revenue=("revenue", "sum"), returns=("is_return", "mean")).reset_index().sort_values("net_revenue", ascending=False))
+by_region["returns"] = by_region["returns"] * 100
+by_region["share"] = by_region["net_revenue"] / by_region["net_revenue"].sum() * 100
+print("Revenue by region:")
+print(by_region)
 
 plt.figure(figsize=(10,5))
-plt.bar(by_category["product_category"], by_category["net_revenue"], color="#ba1120")
-plt.title('Revenue by Product Category')
-plt.xlabel("Product Category")
+plt.bar(by_region["region"], by_region["net_revenue"], color="#ba1120")
+plt.title('Revenue by Region')
+plt.xlabel("Region")
 plt.ylabel('Revenue ($)')
 plt.tight_layout()
-plt.savefig("charts/q2_revenue_by_category.png", dpi=150)
+plt.savefig(CHARTS_DIR / "q2_revenue_by_region.png", dpi=150)
 plt.show()
 
 
@@ -143,11 +147,11 @@ plt.title('Revenue Drivers: Unit Price vs Quantity Sold')
 plt.xlabel("Driver")
 plt.ylabel('Ratio of Top 4 to Bottom 4 Product Categories')
 plt.tight_layout()
-plt.savefig("charts/q3_price_vs_quantity.png", dpi=150)
+plt.savefig(CHARTS_DIR / "q3_price_vs_quantity.png", dpi=150)
 plt.show()
 
 
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
-df.to_csv("data/clean_data.csv", index=False)
-print("\nCapstone complete. Clean data saved to data/clean_data.csv")
+df.to_csv(DATA_DIR / "clean_data.csv", index=False)
+print(f"\nCapstone complete. Clean data saved to {DATA_DIR / 'clean_data.csv'}")
