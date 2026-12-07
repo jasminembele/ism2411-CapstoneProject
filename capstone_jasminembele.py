@@ -134,6 +134,21 @@ price_vs_quantity = price_vs_quantity.sort_values("avg_revenue", ascending=False
 print("Average unit price, quantity sold, and revenue by product category:")
 print(price_vs_quantity.round(2))
 
+ratio_price = price_vs_quantity["avg_unit_price"].head(4).mean() / price_vs_quantity["avg_unit_price"].tail(4).mean()
+ratio_quantity = price_vs_quantity["avg_quantity_sold"].head(4).mean() / price_vs_quantity["avg_quantity_sold"].tail(4).mean()
+
+plt.figure(figsize=(10,5))
+plt.bar(["Unit Price", "Quantity Sold"], [ratio_price, ratio_quantity], color=["#512bcf", "#3cb71d"])
+plt.title('Revenue Drivers: Unit Price vs Quantity Sold')
+plt.xlabel("Driver")
+plt.ylabel('Ratio of Top 4 to Bottom 4 Product Categories')
+plt.tight_layout()
+plt.savefig("charts/q3_price_vs_quantity.png", dpi=150)
+plt.show()
+
+plt.figure(figsize=(10,5))
+plt.bar(price_vs_quantity["product_category"], price_vs_quantity["avg_revenue"], color="#1f77b4")
+
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
