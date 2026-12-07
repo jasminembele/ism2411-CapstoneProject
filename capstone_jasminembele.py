@@ -1,6 +1,22 @@
+"""
+ISM2411 Capstone - Retail Sales Analysis
+Author: Jasmine Mbele
+Date : 12-06-2026
+
+Business Questions:
+1. What combinations of region and product category dominate the others? Which ones are the weakest? 
+2. What region, product category, and customer segment should see more investment based on the data already given? 
+3. Is the revenue mainly based on the price of the unit or how much of it was sold? What does this say about that product and what adaptations can be made in the future? 
+
+"""
+
+
+
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 df = pd.read_csv("data/capstone_retail.csv")   # your dataset's file name
 print(df.shape)
@@ -69,4 +85,36 @@ df.info()
 print(df.isnull().sum())
 print(df.describe())
 
-df.to_csv("data/capstone_retail_clean.csv", index=False) 
+
+# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+# What combinations of region and product category dominate the others? Which ones are the weakest? 
+combo = df.groupby(["region", "product_category"])["revenue"].sum().reset_index().sort_values("revenue", ascending=False)
+combo["combo"] = combo["region"] + " - " + combo["product_category"]
+
+top5 = combo.head(5)
+print("Top 5 combinations:")
+print(top5)
+
+plt.figure(figsize=(10,5))
+plt.bar(top5["combo"], top5["revenue"], color="#f8b3de")
+plt.title('Top 5 Region-Category Combinations by Revenue')
+plt.xlabel("Revenue ($)")
+plt.ylabel('Region - Product Category')
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
+plt.show()
+
+
+# [Write a one-sentence finding in a comment]
+
+# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+# What region, product category, and customer segment should see more investment based on the data already given? 
+
+
+# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+# Is the revenue mainly based on the price of the unit or how much of it was sold? What does this say about that product and what adaptations can be made in the future? 
+# [Analysis + chart]
+
+# ── 8. SAVE CLEAN DATA ────────────────────────────────────────
+df.to_csv("data/clean_data.csv", index=False)
+print("\nCapstone complete. Clean data saved to data/clean_data.csv")
