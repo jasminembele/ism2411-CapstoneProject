@@ -8,6 +8,7 @@ Business Questions:
 2. What region, product category, and customer segment should see more investment based on the data already given? 
 3. Is the revenue mainly based on the price of the unit or how much of it was sold? What does this say about that product and what adaptations can be made in the future? 
 
+AI Disclosure: I used the AI installed in VScode to help me with my cleaning. I also used AI to help me make a script to guide me on my presentatin based on my own analysis and cleaning.
 """
 
 
@@ -17,6 +18,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+
+# ── 1. LOAD ───────────────────────────────────────────────────
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = SCRIPT_DIR / "data"
@@ -29,6 +32,7 @@ df.info()
 print(df.isnull().sum())
 print(df.describe())
 
+# ── 2. CLEAN ──────────────────────────────────────────────────
 df.columns = df.columns.str.lower().str.replace(" ", "_") # Standardize column names
 print(list(df.columns)) 
 
@@ -70,6 +74,7 @@ print(df["product_category"].value_counts(dropna=False))
 
 df["region"] = df["region"].str.strip().str.title().fillna("Unknown") # Clean and standardize region values, filling missing values with "Unknown"
 
+# ── 3. DERIVED COLUMNS ────────────────────────────────────────
 
 df["revenue"] = df["unit_price"] * df["quantity_sold"]
 df.loc[df["is_return"], "revenue"] = 0 # Set revenue to 0 for returns/refunds
@@ -78,6 +83,7 @@ df["quarter"] = df["order_date"].dt.quarter
 
 df = df.sort_values("order_date").reset_index(drop=True) # Sort the DataFrame by order_date and reset the index
 
+# ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
 print("\nDescriptive stats (clean):")
 print(df.describe())
 print("\nRevenue by region:")
