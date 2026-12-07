@@ -146,8 +146,7 @@ plt.tight_layout()
 plt.savefig("charts/q3_price_vs_quantity.png", dpi=150)
 plt.show()
 
-plt.figure(figsize=(10,5))
-plt.bar(price_vs_quantity["product_category"], price_vs_quantity["avg_revenue"], color="#1f77b4")
+
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
