@@ -108,7 +108,7 @@ plt.show()
 # [Write a one-sentence finding in a comment]
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
-# What region, product category, and customer segment should see more investment based on the data already given? 
+# What product category should see more investment based on the data already given? 
 
 by_category = (df.groupby("product_category").agg(net_revenue=("revenue", "sum"), returns=("is_return", "mean")).reset_index().sort_values("net_revenue", ascending=False))
 by_category["returns"] = by_category["returns"] * 100
@@ -129,7 +129,10 @@ plt.show()
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Is the revenue mainly based on the price of the unit or how much of it was sold? What does this say about that product and what adaptations can be made in the future? 
-# [Analysis + chart]
+price_vs_quantity = df.groupby("product_category").agg(avg_unit_price=("unit_price", "mean"), avg_quantity_sold=("quantity_sold", "mean"), avg_revenue=("revenue", "mean")).reset_index()
+price_vs_quantity = price_vs_quantity.sort_values("avg_revenue", ascending=False)
+print("Average unit price, quantity sold, and revenue by product category:")
+print(price_vs_quantity.round(2))
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
