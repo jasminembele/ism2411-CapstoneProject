@@ -110,6 +110,22 @@ plt.show()
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # What region, product category, and customer segment should see more investment based on the data already given? 
 
+by_category = (df.groupby("product_category").agg(net_revenue=("revenue", "sum"), returns=("is_return", "mean")).reset_index().sort_values("net_revenue", ascending=False))
+by_category["returns"] = by_category["returns"] * 100
+by_category["share"] = by_category["net_revenue"] / by_category["net_revenue"].sum() * 100
+print("Revenue by product category:")
+print(by_category)
+
+plt.figure(figsize=(10,5))
+plt.bar(by_category["product_category"], by_category["net_revenue"], color="#ba1120")
+plt.title('Revenue by Product Category')
+plt.xlabel("Product Category")
+plt.ylabel('Revenue ($)')
+plt.tight_layout()
+plt.savefig("charts/q2_revenue_by_category.png", dpi=150)
+plt.show()
+
+
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Is the revenue mainly based on the price of the unit or how much of it was sold? What does this say about that product and what adaptations can be made in the future? 
